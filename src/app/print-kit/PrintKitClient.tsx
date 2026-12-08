@@ -4,14 +4,18 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import { Icon } from "./brand";
 import BusinessCards from "./BusinessCards";
 import { PamphletBack, PamphletFront } from "./Pamphlet";
+import { ProCvBrochureBack, ProCvBrochureFront } from "./ProCvBrochure";
+import ProCvCards from "./ProCvCards";
 import ShirtGraphics from "./ShirtGraphics";
 
-type Mode = "all" | "cards" | "pamphlet" | "shirt";
+type Mode = "all" | "procv-cards" | "procv-brochure" | "cards" | "pamphlet" | "shirt";
 
 const MODES: { value: Mode; label: string }[] = [
   { value: "all", label: "All Assets" },
-  { value: "cards", label: "Business Cards Only" },
-  { value: "pamphlet", label: "A5 Pamphlet Only" },
+  { value: "procv-cards", label: "pro.cv Business Cards" },
+  { value: "procv-brochure", label: "pro.cv A5 Brochure" },
+  { value: "cards", label: "Zapp Business Cards" },
+  { value: "pamphlet", label: "Zapp A5 Pamphlet" },
   { value: "shirt", label: "Shirt Logo Only" },
 ];
 
@@ -167,14 +171,27 @@ export default function PrintKitClient() {
           Chrome and Edge give each asset its own correctly sized page.
         </p>
 
+        {show("procv-cards") && (
+          <Section title="pro.cv Business Cards" note="Standard 85 × 55 mm. The QR code opens www.proappcv.com.">
+            <ProCvCards agent={agent} qrSrc={qrSrc} />
+          </Section>
+        )}
+
+        {show("procv-brochure") && (
+          <Section title="pro.cv A5 Brochure" note="148 × 210 mm, front and back. Built around the pro.cv mission.">
+            <ProCvBrochureFront />
+            <ProCvBrochureBack agent={agent} qrSrc={qrSrc} />
+          </Section>
+        )}
+
         {show("cards") && (
-          <Section title="QR Business Cards" note="Standard 85 × 55 mm. Front and back print as separate pages.">
+          <Section title="Zapp QR Business Cards" note="Standard 85 × 55 mm. Front and back print as separate pages.">
             <BusinessCards agent={agent} qrSrc={qrSrc} />
           </Section>
         )}
 
         {show("pamphlet") && (
-          <Section title="A5 Merchant Pamphlet" note="148 × 210 mm, front and back.">
+          <Section title="Zapp A5 Merchant Pamphlet" note="148 × 210 mm, front and back.">
             <PamphletFront />
             <PamphletBack agent={agent} qrSrc={qrSrc} />
           </Section>
