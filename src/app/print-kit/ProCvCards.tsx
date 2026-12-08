@@ -1,6 +1,6 @@
 import { Icon, ProCvMark, QrCode, Sheet, type AssetProps } from "./brand";
 
-const PILLARS = ["Imóveis", "Marketplace", "Agentes de Confiança"];
+const PILLARS = ["Imóveis", "Marketplace", "Para Residentes e Visitantes"];
 
 export default function ProCvCards({ agent, qrSrc }: AssetProps) {
   return (

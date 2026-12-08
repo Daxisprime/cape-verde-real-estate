@@ -4,12 +4,12 @@ const PILLARS = [
   {
     icon: "home",
     title: "Imóveis em Todas as Ilhas",
-    body: "Casas, apartamentos e terrenos para comprar, vender ou arrendar, com fotos, localização no mapa e contacto direto.",
+    body: "Casas, apartamentos e terrenos para comprar, vender ou arrendar, incluindo estadias de férias, com fotos, mapa e contacto direto.",
   },
   {
     icon: "store",
     title: "Marketplace Local",
-    body: "Produtos e serviços de vendedores e negócios cabo-verdianos, organizados por ilha e por zona.",
+    body: "Produtos, serviços e experiências de negócios locais, organizados por ilha e por zona, para quem vive cá e para quem nos visita.",
   },
   {
     icon: "shield",
@@ -58,12 +58,16 @@ export function ProCvBrochureFront() {
         <h2 className="text-[7.6mm] font-bold leading-[1.15] tracking-[-0.02em] text-slate-900">
           Tudo o que Cabo Verde tem para oferecer, <span className="text-blue-600">num só lugar.</span>
         </h2>
+        <p className="mt-[2mm] text-[3mm] font-medium leading-[1.5] text-slate-500">
+          Property, local shops and services across Cape Verde, for residents and visitors alike.
+        </p>
 
-        <div className="mt-[7mm] rounded-[2.5mm] border-l-[1.4mm] border-blue-600 bg-slate-50 px-[5mm] py-[4mm]">
+        <div className="mt-[5mm] rounded-[2.5mm] border-l-[1.4mm] border-blue-600 bg-slate-50 px-[5mm] py-[4mm]">
           <p className="text-[2.4mm] font-bold uppercase tracking-[0.14em] text-blue-700">A Nossa Missão</p>
           <p className="mt-[1.5mm] text-[3.25mm] italic leading-[1.5] text-slate-700">
-            &ldquo;Ligar Cabo Verde e a sua diáspora a um mercado transparente e de confiança, onde qualquer pessoa pode
-            encontrar casa, vender o que é seu e descobrir os negócios locais de todas as ilhas.&rdquo;
+            &ldquo;Ligar Cabo Verde ao mundo, quem vive nas ilhas, a diáspora e quem nos visita, através de um mercado
+            transparente e de confiança, onde qualquer pessoa pode encontrar casa, vender o que é seu e descobrir os
+            negócios locais de todas as ilhas.&rdquo;
           </p>
         </div>
 
@@ -82,7 +86,7 @@ export function ProCvBrochureFront() {
 
       <div className="flex items-center justify-between border-t border-slate-200 px-[10mm] py-[4mm]">
         <p className="text-[2.8mm] font-bold text-slate-900">www.proappcv.com</p>
-        <p className="text-[2.5mm] font-medium text-slate-500">Feito em Cabo Verde, para Cabo Verde</p>
+        <p className="text-[2.5mm] font-medium text-slate-500">Feito em Cabo Verde, aberto ao mundo</p>
       </div>
     </Sheet>
   );
@@ -117,10 +121,11 @@ export function ProCvBrochureBack({ agent, qrSrc }: AssetProps) {
         <div className="mt-[6mm] rounded-[2.5mm] border border-blue-600/30 bg-blue-600/[0.06] px-[5mm] py-[4mm]">
           <div className="flex items-center gap-[2mm]">
             <Icon name="pin" size="4.2mm" color="#DC2626" strokeWidth={2.2} />
-            <p className="text-[3.8mm] font-bold leading-[1.2] text-slate-900">Das ilhas para o mundo</p>
+            <p className="text-[3.8mm] font-bold leading-[1.2] text-slate-900">Para quem vive, regressa ou visita</p>
           </div>
           <p className="mt-[1.2mm] text-[2.85mm] leading-[1.5] text-slate-700">
-            Onde quer que esteja, na terra ou na diáspora, a pro.cv aproxima-o de Cabo Verde.
+            Quer viva nas ilhas, esteja na diáspora ou venha descobrir Cabo Verde pela primeira vez, a pro.cv é o seu
+            ponto de partida em todas as ilhas.
           </p>
           <div className="mt-[2.5mm] flex flex-wrap gap-[1.2mm]">
             {ISLANDS.map((island) => (
