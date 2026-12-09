@@ -4,8 +4,7 @@
 
 - Pro.cv / Zapp — Cape Verde commerce/digitalization products on Next.js. Zapp: WhatsApp/Instagram storefronts for merchants (www.zappcv.com, www.proappcv.com).
 - pro.cv positioning: trusted marketplace for property, local products and services across all nine inhabited islands, plus the diaspora. No mention of prices, fees, or free offerings — user explicitly wants focus on mission only.
-- User produces physical branded merchandise (QR business cards, A5 pamphlets/brochures, polo shirts) for onboarding in Praia; needs print-ready assets via the `/print-kit` page (customizer bar + `window.print()`; `@media print` hides chrome, exact mm dimensions, `print-color-adjust: exact`).
-- Print Kit now hosts pro.cv business card + A5 brochure above the Zapp materials; both use fixed inline-SVG QR pointing to www.proappcv.com.
+- User produces physical branded merchandise (QR business cards, A5 pamphlets/brochures, polo shirts) for onboarding in Praia.
 - Sourcing hero photos from a Cape Verdean photographer (4–8 landscape originals ≥3840px, different islands, commercial-use permission, white text overlay ready). User communicates with the photographer in Portuguese.
 
 ## Brand personality & voice
@@ -25,13 +24,17 @@
 
 - Full builds fail on workspace memory limits (pre-existing); rely on per-page type checks instead.
 - Inline SVG QR logic reused; no QR libraries.
-- Both pro.cv mission statement and Zapp benefit/step copy were partially authored by assistant — user must review wording. User asked to avoid price mentions; pro.cv materials comply.
+- Print Kit page (`/print-kit`) renders materials in-browser with customizer bar + `window.print()`; `@media print` hides chrome, exact mm dimensions, `print-color-adjust: exact`.
+- Print materials also exist as ready-to-print PDFs in `public/` (two-page front/back): `pro-cv-business-card.pdf` (85×55mm) and `pro-cv-brochure-a5.pdf` (A5 148×210mm); layouts verified to fit. User re-downloads zip to get new files.
+- PDFs use placeholder contact details "Fábio Correia" / "+238 991 23 45" — user must confirm real name/WhatsApp for final files.
+- Both pro.cv mission statement and Zapp benefit/step copy were partially assistant-authored — user must review wording. User asked to avoid price mentions; pro.cv materials comply.
 - Print advice given: margins None, scale 100%, background graphics on; Chrome/Edge best. 3mm bleed may be needed for dark full-bleed cards — pending printer specs.
-- User cannot receive files directly; must access via `public/` folder / code view.
-- QR on new pro.cv assets must be verified by scanning before printing.
+- User cannot receive files directly; deliverables go via `public/` folder / code view.
+- QR on pro.cv assets must be scan-verified before printing.
 
 ## Open questions & assumptions
 
+- Real agent name/WhatsApp for business card + brochure (currently placeholders).
 - Final mission statement wording (assistant-authored placeholder for both Zapp and pro.cv materials).
 - Printer bleed requirements for business cards.
 - Square logo version for profile picture/app icon still potentially wanted.
